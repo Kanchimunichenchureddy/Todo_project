@@ -1,0 +1,579 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ====================================
+   THEME
+   ==================================== */
+
+:root {
+    --bg-color:        #0b1220;
+    --card-color:      #151f33;
+    --surface-color:   #0f1a2c;
+    --border-color:    #2a3852;
+    --text-primary:    #f1f5f9;
+    --text-secondary:  #94a3b8;
+    --danger-color:    #ef4444;
+    --success-color:   #22c55e;
+
+    /* Per-view accent (overridden below) */
+    --accent-color:      #6366f1;
+    --accent-hover:      #4f46e5;
+    --accent-soft:       rgba(99, 102, 241, 0.14);
+    --accent-glow:       rgba(99, 102, 241, 0.28);
+    --page-glow:         rgba(99, 102, 241, 0.18);
+}
+
+body[data-view="login"] {
+    --accent-color: #6366f1;
+    --accent-hover: #4f46e5;
+    --accent-soft:  rgba(99, 102, 241, 0.14);
+    --accent-glow:  rgba(99, 102, 241, 0.28);
+    --page-glow:    rgba(99, 102, 241, 0.22);
+}
+
+body[data-view="signup"] {
+    --accent-color: #14b8a6;
+    --accent-hover: #0d9488;
+    --accent-soft:  rgba(20, 184, 166, 0.14);
+    --accent-glow:  rgba(20, 184, 166, 0.28);
+    --page-glow:    rgba(20, 184, 166, 0.20);
+}
+
+body[data-view="todos"] {
+    --accent-color: #f97316;
+    --accent-hover: #ea580c;
+    --accent-soft:  rgba(249, 115, 22, 0.14);
+    --accent-glow:  rgba(249, 115, 22, 0.28);
+    --page-glow:    rgba(249, 115, 22, 0.18);
+}
+
+/* ====================================
+   BASE
+   ==================================== */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(700px circle at 50% -10%, var(--page-glow), transparent 70%);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 32px 16px;
+    transition: background-image 0.35s ease;
+}
+
+.layout {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* ====================================
+   CARD / VIEW
+   ==================================== */
+
+.view {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    animation: viewIn 0.3s ease both;
+}
+
+.view-app {
+    max-width: 620px;
+}
+
+@keyframes viewIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 26px;
+    letter-spacing: 0.02em;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background-color: var(--accent-color);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 26px;
+}
+
+.subtitle strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ====================================
+   AUTH FORMS
+   ==================================== */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ====================================
+   BUTTONS
+   ==================================== */
+
+.btn {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #fff;
+    margin-top: 4px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    align-self: flex-start;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    color: var(--text-primary);
+    border-color: var(--accent-color);
+    background-color: var(--accent-soft);
+}
+
+.switch {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.switch a {
+    color: var(--accent-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.switch a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+/* ====================================
+   TODO VIEW
+   ==================================== */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.app-header h1 {
+    margin-bottom: 6px;
+}
+
+.app-header .subtitle {
+    margin-bottom: 0;
+    font-size: 0.82rem;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.input-row input {
+    flex: 1;
+}
+
+.input-row .btn {
+    padding: 12px 24px;
+    margin-top: 0;
+}
+
+.task-meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin: 20px 0 10px;
+}
+
+.task-meta:empty {
+    display: none;
+}
+
+#todolist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 13px 14px;
+    animation: itemIn 0.22s ease both;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.todo-item:hover {
+    border-color: var(--accent-color);
+}
+
+.todo-item.is-done {
+    background-color: rgba(15, 26, 44, 0.55);
+}
+
+@keyframes itemIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-check {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    background-color: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.todo-check:hover {
+    border-color: var(--accent-color);
+    background-color: var(--accent-soft);
+}
+
+.todo-check.is-done {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.todo-title {
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    word-break: break-word;
+    cursor: text;
+    transition: color 0.2s ease;
+}
+
+.todo-item.is-done .todo-title {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+}
+
+.todo-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.todo-edit,
+.todo-delete {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.todo-item:hover .todo-edit,
+.todo-item:hover .todo-delete,
+.todo-edit:focus-visible,
+.todo-delete:focus-visible {
+    opacity: 1;
+}
+
+.todo-edit:hover:not(:disabled) {
+    color: var(--accent-color);
+    background-color: var(--accent-soft);
+    border-color: var(--accent-color);
+}
+
+.todo-delete:hover:not(:disabled) {
+    color: var(--danger-color);
+    background-color: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* --- inline edit mode --- */
+
+.todo-item.is-editing {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.todo-edit-input {
+    flex: 1;
+    width: auto;
+    padding: 7px 11px;
+    font-size: 0.95rem;
+    border-radius: 8px;
+}
+
+.todo-save,
+.todo-cancel {
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.todo-save {
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+.todo-save:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+.todo-cancel {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+.todo-cancel:hover:not(:disabled) {
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+}
+
+.todo-save:disabled,
+.todo-cancel:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.empty-state {
+    margin-top: 10px;
+    padding: 30px 18px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+}
+
+/* ====================================
+   MESSAGE / TOAST
+   ==================================== */
+
+#message {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 12px);
+    max-width: min(440px, calc(100vw - 32px));
+    padding: 12px 18px;
+    font-size: 0.87rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+#message:empty {
+    display: none;
+}
+
+#message.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+#message.is-error {
+    color: #fecaca;
+    background-color: rgba(127, 29, 29, 0.92);
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+#message.is-success {
+    color: #bbf7d0;
+    background-color: rgba(20, 83, 45, 0.92);
+    border-color: rgba(34, 197, 94, 0.45);
+}
+
+/* ====================================
+   FOCUS / RESPONSIVE
+   ==================================== */
+
+:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .view {
+        padding: 28px 20px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .app-header {
+        flex-direction: column;
+    }
+
+    .input-row {
+        flex-direction: column;
+    }
+
+    .input-row .btn {
+        width: 100%;
+    }
+}
