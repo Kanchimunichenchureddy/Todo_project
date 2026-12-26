@@ -6,7 +6,7 @@
 // statically. Falls back to the local FastAPI server.
 const API_BASE = (
     (import.meta.env && import.meta.env.VITE_API_URL) ||
-    "http://localhost:8000"
+    "http://localhost:8001"
 ).replace(/\/+$/, "");
 
 const VIEWS = {
@@ -602,7 +602,7 @@ async function updateTodo(todo, changes = {}) {
         changes.completed !== undefined ? changes.completed : todo.completed;
 
     try {
-        await apiRequest(`/todos/$todo.id}`, {
+        await apiRequest(`/todos/${todo.id}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ title: title, completed: completed })
